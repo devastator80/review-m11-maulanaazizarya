@@ -47,6 +47,8 @@ Paper menunjukkan bahwa model *pre-trained* khusus bahasa Indonesia (**IndoBERT*
 
 ## 8. Uji Coba di Google Colab
 *(Letakkan screenshot hasil eksekusi atau pesan error Colab di sini dengan cara seret/drag gambar ke editor GitHub)*
+<img width="794" height="475" alt="image" src="https://github.com/user-attachments/assets/df4926a9-79ca-4f14-9951-e8ebc54bf272" />
+
 
 * **Catatan Uji Coba:** [Tuliskan singkat apa yang berhasil dijalankan. Jika muncul error saat menjalankan notebook dari repo acuan, tuliskan pesan error-nya dan apa yang sudah kamu coba—misalnya penyesuaian versi library/GPU.]
 

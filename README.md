@@ -1,60 +1,54 @@
-# Review Paper dan GitHub: Deteksi Penyakit Tanaman dari Foto Daun
+# Review Paper & GitHub: IndoNLU untuk Analisis Sentimen Bahasa Indonesia
+
+**Nama:** Maulana Aziz Aryadinata  
+**NPM:** 1052600030  
+**Mata Kuliah:** Pertemuan 11 – Review Paper dan GitHub untuk Solusi AI  
+
 ---
 
 ## 1. Permasalahan
+Teks berbahasa Indonesia di media sosial, ulasan produk, dan portal berita sangat melimpah, tetapi sulit dianalisis secara manual dalam skala besar. Selain itu, penelitian *Natural Language Processing* (NLP) bahasa Indonesia sebelumnya cenderung menggunakan dataset yang terpisah-pisah dan standar evaluasi yang berbeda, sehingga sulit membandingkan performa antar model secara adil.
 
-Penyakit tanaman dapat menurunkan hasil panen petani, tetapi tidak semua petani punya akses ke ahli penyakit tanaman untuk memeriksa daun yang sakit. Jika penyakit bisa dikenali otomatis dari foto daun menggunakan ponsel, petani bisa mengambil tindakan lebih cepat.
+Pada review ini, fokus tugas yang dipilih adalah **Analisis Sentimen** (*Sentiment Analysis*, khususnya dataset **SmSA** di dalam benchmark IndoNLU) untuk mengklasifikasikan opini teks bahasa Indonesia ke dalam kategori sentimen (positif, netral, negatif).
 
-**Jenis data:** gambar
+## 2. Referensi Utama
+* **Paper:** Wilie, B., Vincentio, K., Winata, G. I., Cahyawijaya, S., Li, X., Lim, Z. Y., Soleman, S., Mahendra, R., Fung, P., Bahar, S., & Purwarianti, A. (2020). *IndoNLU: Benchmark and Resources for Evaluating Indonesian Natural Language Understanding*. arXiv:2009.05387. [Link Paper](https://arxiv.org/abs/2009.05387)
+* **Repositori GitHub:** IndoNLP – IndoNLU. [Link GitHub](https://github.com/IndoNLP/indonlu)
 
-## 2. Referensi
+## 3. Tujuan Penelitian
+* Menyediakan *benchmark* standar (12 tugas NLU bahasa Indonesia) agar evaluasi model NLP bahasa Indonesia bisa dilakukan secara konsisten.
+* Merilis kumpulan model *pre-trained* khusus bahasa Indonesia (**IndoBERT** dan **IndoBERT-lite**) yang dilatih pada korpus besar **Indo4B**.
+* Mempermudah peneliti dan pengembang mereplikasi serta menerapkan model *Deep Learning* untuk tugas praktis seperti analisis sentimen.
 
-| | |
-|---|---|
-| **Judul paper** | Using Deep Learning for Image-Based Plant Disease Detection |
-| **Penulis & tahun** | Sharada P. Mohanty, David P. Hughes, Marcel Salathé (2016) |
-| **Jurnal / konferensi** | Frontiers in Plant Science, Vol. 7, Artikel 1419 |
-| **DOI / link paper** | https://doi.org/10.3389/fpls.2016.01419 |
-| **Repositori GitHub** | https://github.com/spMohanty/PlantVillage-Dataset |
+## 4. Dataset
+Dataset yang digunakan untuk tugas analisis sentimen adalah **SmSA** (*Sentence-level Sentiment Analysis*), salah satu subset di dalam IndoNLU.
+* **Sumber data:** Kumpulan ulasan dan komentar berbahasa Indonesia dari berbagai platform daring.
+* **Label kelas:** Positif, Netral, dan Negatif.
+* **Pembagian data:** Sudah dipisahkan ke dalam *train*, *validation*, dan *test set* di repositori resmi IndoNLU.
 
-## 3. Metode
+## 5. Metode & Arsitektur Model
+* **Pendekatan:** *Transfer Learning* menggunakan arsitektur **Transformer** (*Bidirectional Encoder Representations from Transformers* / BERT).
+* **Model utama:** **IndoBERT**, yang melalui tahap *pre-training* pada korpus teks bahasa Indonesia berskala besar (**Indo4B**), lalu dilakukan *fine-tuning* pada dataset SmSA untuk klasifikasi sentimen.
+* **Alur umum:**
+  1. Pra-pemrosesan dan tokenisasi teks dengan *tokenizer* IndoBERT.
+  2. *Fine-tuning* model pada data latih SmSA.
+  3. Evaluasi performa menggunakan metrik klasifikasi pada data validasi dan uji.
 
-Paper ini memakai **Deep Learning**, yaitu Convolutional Neural Network (CNN) dengan dua arsitektur: AlexNet dan GoogLeNet. CNN dipilih karena mampu mempelajari ciri-ciri gambar (warna, bercak, tekstur daun) secara otomatis, tanpa harus ditentukan manual seperti pada Machine Learning klasik.
+## 6. Hasil Utama (Ringkasan Paper)
+Paper menunjukkan bahwa model *pre-trained* khusus bahasa Indonesia (**IndoBERT**) secara konsisten mengungguli pendekatan *baseline* klasik (seperti *feature-based* dan *word embedding* statis) maupun model *multilingual* pada berbagai tugas pemahaman bahasa Indonesia, termasuk analisis sentimen.
 
-## 4. Alur Proses
-
-1. **Data:** dataset PlantVillage berisi 54.306 foto daun dari 14 jenis tanaman dan 26 penyakit (plus daun sehat).
-2. **Pra-pemrosesan:** gambar disiapkan dalam tiga versi, yaitu berwarna, grayscale, dan tersegmentasi (latar belakang dihilangkan).
-3. **Pemodelan:** CNN AlexNet dan GoogLeNet dilatih untuk mengklasifikasikan pasangan tanaman–penyakit.
-4. **Evaluasi:** model diuji dengan data uji terpisah. Akurasi terbaik mencapai **99,35%**.
-
-## 5. Kelebihan
-
-- Akurasi sangat tinggi pada data uji (99,35%).
-- Dataset besar dan terbuka, sehingga penelitian bisa diulang orang lain.
-- Pendekatannya membuka jalan untuk diagnosis penyakit tanaman lewat ponsel.
-
-## 6. Keterbatasan
-
-- Foto diambil di laboratorium dengan latar belakang seragam.
-- Saat diuji dengan foto dari kondisi nyata, akurasi turun menjadi sekitar **31,4%**.
-- Perlu data yang lebih beragam agar bisa dipakai langsung di lapangan.
-
-## 7. Insight
-
-Model yang sangat akurat di laboratorium belum tentu bagus di dunia nyata. Untuk mini project, saya perlu memastikan data latih mirip dengan kondisi saat model dipakai, misalnya menambah foto daun yang diambil langsung di kebun dengan pencahayaan dan latar belakang yang berbeda-beda.
+## 7. Kelebihan & Kekurangan
+* **Kelebihan:**
+  * Dokumentasi, struktur kode, dan dataset terorganisasi dengan baik dan terbuka untuk umum.
+  * Tersedia model *pre-trained* yang siap dipakai (*plug-and-play*) sehingga sangat membantu untuk pengembangan *mini project*.
+* **Kekurangan:**
+  * Beberapa dependensi/versi pustaka lama di repositori (tahun 2020) kadang membutuhkan penyesuaian saat dijalankan di lingkungan modern seperti Google Colab terbaru.
+  * Membutuhkan sumber daya komputasi (GPU) yang memadai untuk proses *fine-tuning* penuh.
 
 ## 8. Uji Coba di Google Colab
+*(Letakkan screenshot hasil eksekusi atau pesan error Colab di sini dengan cara seret/drag gambar ke editor GitHub)*
 
-**Notebook yang dicoba:** (contoh) notebook klasifikasi PlantVillage dengan CNN di Google Colab.<img width="964" height="824" alt="plantvillage" src="https://github.com/user-attachments/assets/b0c816e6-bba5-43fa-8c53-7f56cc23f2f1" />
+* **Catatan Uji Coba:** [Tuliskan singkat apa yang berhasil dijalankan. Jika muncul error saat menjalankan notebook dari repo acuan, tuliskan pesan error-nya dan apa yang sudah kamu coba—misalnya penyesuaian versi library/GPU.]
 
-
-*(Di sini mahasiswa menempelkan screenshot hasil, misalnya grafik akurasi atau contoh prediksi.)*
-
-Contoh jika error:
-> Muncul `ModuleNotFoundError: No module named 'tensorflow_datasets'`. Saya menambahkan sel `!pip install tensorflow-datasets`, lalu menjalankan ulang notebook dari atas. Setelah itu notebook berjalan.
-
-## 9. Sumber
-
-1. Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). Using Deep Learning for Image-Based Plant Disease Detection. *Frontiers in Plant Science*, 7, 1419. https://doi.org/10.3389/fpls.2016.01419
-2. Repositori PlantVillage Dataset: https://github.com/spMohanty/PlantVillage-Dataset
+## 9. Ide Pengembangan untuk Mini Project
+Berdasarkan review ini, ide *mini project* yang bisa dikembangkan pada pertemuan berikutnya adalah membangun **aplikasi web sederhana analisis sentimen ulasan produk/komentar berbahasa Indonesia** menggunakan model IndoBERT yang sudah di-*fine-tune* pada tugas serupa.

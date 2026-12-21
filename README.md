@@ -46,7 +46,8 @@ Model yang sangat akurat di laboratorium belum tentu bagus di dunia nyata. Untuk
 
 ## 8. Uji Coba di Google Colab
 
-**Notebook yang dicoba:** (contoh) notebook klasifikasi PlantVillage dengan CNN di Google Colab.
+**Notebook yang dicoba:** (contoh) notebook klasifikasi PlantVillage dengan CNN di Google Colab.<img width="964" height="824" alt="plantvillage" src="https://github.com/user-attachments/assets/b0c816e6-bba5-43fa-8c53-7f56cc23f2f1" />
+
 
 *(Di sini mahasiswa menempelkan screenshot hasil, misalnya grafik akurasi atau contoh prediksi.)*
 
